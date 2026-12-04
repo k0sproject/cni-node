@@ -1,14 +1,14 @@
-From 68a1e2e1f53412b54ac668a6773fb39003af643a Mon Sep 17 00:00:00 2001
+From f08a201aa0844b43a85aa10b313e35e564c79ee3 Mon Sep 17 00:00:00 2001
 From: Tom Wieczorek <twieczorek@mirantis.com>
-Date: Thu, 22 Oct 2026 09:28:40 +0200
-Subject: [PATCH 1/1] Bump golang.org/x/net to v0.61.0
+Date: Fri, 4 Dec 2026 12:31:00 +0100
+Subject: [PATCH] Bump golang.org/x/net to v0.62.0
 
-Fixes CVE-2026-78659, CVE-2026-78660, CVE-2026-78663, CVE-2026-78669
-and CVE-2026-97032 in golang.org/x/net/http2, which are flagged by CVE
-scanners in the dhcp plugin.
+Fixes CVE-2026-78659, CVE-2026-78660, CVE-2026-78661, CVE-2026-78663,
+CVE-2026-78669, CVE-2026-97032 and CVE-2026-97045 in golang.org/x/net,
+which are flagged by CVE scanners.
 
 Pulls in the newer golang.org/x/{sync,sys,text,tools} modules that x/net
-v0.61.0 requires, and bumps the go directive to 1.26.0 accordingly.
+v0.62.0 requires, and bumps the go directive to 1.26.0 accordingly.
 
 Signed-off-by: Tom Wieczorek <twieczorek@mirantis.com>
 ---
@@ -17,7 +17,7 @@ Signed-off-by: Tom Wieczorek <twieczorek@mirantis.com>
  2 files changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/go.mod b/go.mod
-index 513e7c8..0e25794 100644
+index 513e7c81..c51e0511 100644
 --- a/go.mod
 +++ b/go.mod
 @@ -1,6 +1,6 @@
@@ -45,7 +45,7 @@ index 513e7c8..0e25794 100644
 -	golang.org/x/sync v0.16.0 // indirect
 -	golang.org/x/text v0.28.0 // indirect
 -	golang.org/x/tools v0.36.0 // indirect
-+	golang.org/x/net v0.61.0 // indirect
++	golang.org/x/net v0.62.0 // indirect
 +	golang.org/x/sync v0.24.0 // indirect
 +	golang.org/x/text v0.43.0 // indirect
 +	golang.org/x/tools v0.51.0 // indirect
@@ -53,7 +53,7 @@ index 513e7c8..0e25794 100644
  	google.golang.org/grpc v1.69.0 // indirect
  	google.golang.org/protobuf v1.36.7 // indirect
 diff --git a/go.sum b/go.sum
-index 708fef9..866acd8 100644
+index 708fef9c..edff77ef 100644
 --- a/go.sum
 +++ b/go.sum
 @@ -160,8 +160,8 @@ golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:z5CRVTTTmAJ677TzLL
@@ -62,8 +62,8 @@ index 708fef9..866acd8 100644
  golang.org/x/net v0.0.0-20210405180319-a5a99cb37ef4/go.mod h1:p54w0d4576C0XHj96bSt6lcn1PtDYWL6XObtHCRCNQM=
 -golang.org/x/net v0.43.0 h1:lat02VYK2j4aLzMzecihNvTlJNQUq316m2Mr9rnM6YE=
 -golang.org/x/net v0.43.0/go.mod h1:vhO1fvI4dGsIjh73sWfUVjj3N7CA9WkKJNQm2svM6Jg=
-+golang.org/x/net v0.61.0 h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=
-+golang.org/x/net v0.61.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
++golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
  golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
  golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
  golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
