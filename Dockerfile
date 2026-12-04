@@ -1,6 +1,6 @@
 ARG \
-  ALPINE_IMAGE=docker.io/library/alpine:3.22.7 \
-  GOLANG_IMAGE=docker.io/library/golang:1.26.10-alpine3.23 \
+  ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf \
+  GOLANG_IMAGE=docker.io/library/golang:1.26.11-alpine3.24@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab \
   VERSION=1.8.0 \
   HASH=f0510b4452dda4b08d4b088d02e005ac507cb96fb7247b4422ae591286390369
 
@@ -38,7 +38,7 @@ RUN mkdir -p -- /opt/stage/etc/apk \
   && cp -a /etc/apk/repositories /etc/apk/keys /opt/stage/etc/apk \
   && apk add --no-interactive --no-cache --root /opt/stage --initdb \
     alpine-release \
-    busybox \
+    busybox=1.37.0-r32 \
     busybox-binsh \
   && rm /opt/stage/etc/apk/repositories \
   && install -d -m 1777 /opt/stage/tmp \
