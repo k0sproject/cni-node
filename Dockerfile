@@ -32,20 +32,24 @@ RUN --mount=type=cache,id=calico-gocache-$TARGETARCH,target=/root/.cache/go-buil
     -ldflags "-s -w -extldflags -static -X github.com/containernetworking/plugins/pkg/utils/buildversion.BuildVersion=v$VERSION"
 
 
-FROM $ALPINE_IMAGE AS busybox
-RUN apk add busybox-static
-
-
 FROM $ALPINE_IMAGE AS baselayout
-COPY --from=busybox /bin/busybox.static /bin/busybox
-RUN /bin/busybox --install
-COPY src/cni-node /bin/cni-node
+RUN mkdir -p -- /opt/stage/etc/apk \
+  && cp -a /etc/apk/repositories /etc/apk/keys /opt/stage/etc/apk \
+  && apk add --no-interactive --no-cache --root /opt/stage --initdb \
+    alpine-release \
+    busybox \
+    busybox-binsh \
+  && rm /opt/stage/etc/apk/repositories \
+  && install -d -m 1777 /opt/stage/tmp \
+  && install -d -m 0700 /opt/stage/root
+COPY files/rootfs/ /opt/stage/
+COPY src/cni-node /opt/stage/bin/cni-node
 
 
 FROM scratch
 LABEL org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/k0sproject/cni-node"
-COPY --from=baselayout / /
+COPY --from=baselayout /opt/stage/ /
 ARG VERSION
 COPY --from=bins /go/src/containernetworking-plugins/bin/ /opt/cni/bin/
 ENTRYPOINT ["/bin/cni-node"]
