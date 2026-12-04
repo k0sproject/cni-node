@@ -1,8 +1,8 @@
 ARG \
   ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf \
   GOLANG_IMAGE=docker.io/library/golang:1.26.11-alpine3.24@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab \
-  VERSION=1.9.1 \
-  REVISION=adc3e6b5b581638afbd194cf2e9319ecbb0151a1
+  VERSION=1.10.0 \
+  REVISION=4c10b2c33ccb476edab5dcc4bf58c090177d6ca3
 
 FROM --platform=$BUILDPLATFORM $GOLANG_IMAGE AS sources
 RUN apk add --no-interactive --no-cache git
